@@ -12,6 +12,354 @@
         "chatSessionId": "sess_a238bb08-8645-4b8d-b1bc-2887bba8d63a",
         "timestamp": 1796441422668
       }
+    ],
+    "2.1 Implement `drawBackground()`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441591539
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441605894
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441681546
+      }
+    ],
+    "2.2 Implement `drawClouds()`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441591844
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441611600
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441688894
+      }
+    ],
+    "2.3 Implement `drawGhost()`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441592082
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441617813
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441696860
+      }
+    ],
+    "3.1 Implement `updateGhost(dt)`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441592286
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441712237
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441766247
+      }
+    ],
+    "3.4 Implement `handleInput()` and state transitions": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441592453
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441777765
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441835670
+      }
+    ],
+    "4.1 Implement `spawnPipes()`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441592624
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441849797
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441908563
+      }
+    ],
+    "4.3 Implement `updatePipes(dt)` and `cullPipes()`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441592800
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441921933
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441960292
+      }
+    ],
+    "4.6 Implement `drawPipes()`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441592981
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441966521
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796442032784
+      }
+    ],
+    "5.1 Implement `checkCollisions()`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441593163
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441972689
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796442039199
+      }
+    ],
+    "5.3 Implement `checkScoring()`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441593369
+      },
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796442058531
+      },
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443744094
+      }
+    ],
+    "6. Checkpoint — Core game loop integration": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441593667
+      }
+    ],
+    "7.1 Implement `loadHighScore()` and `saveHighScore(n)`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441593837
+      }
+    ],
+    "7.3 Implement `drawHUD()`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441594053
+      }
+    ],
+    "7.5 Implement game-over transition logic": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441594196
+      }
+    ],
+    "7.7 Implement `resetGame()`": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441594382
+      }
+    ],
+    "8. Implement Idle State overlay and start prompt": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441594530
+      }
+    ],
+    "9. Final checkpoint — Full integration and smoke test readiness": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441594712
+      }
+    ],
+    "2. Implement background, clouds, and ghost rendering": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441697093
+      }
+    ],
+    "3. Implement ghost physics and input handling": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796441836018
+      }
+    ],
+    "4. Implement pipe system": [
+      {
+        "executionId": "5300f6ff-c407-4b33-a87f-fd76f2d97451",
+        "chatSessionId": "sess_4300d905-28ae-4381-859a-0dc4aaa44d51",
+        "timestamp": 1796442033039
+      }
+    ],
+    "2.4 Write unit tests for ghost rotation direction": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443742619
+      },
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443756339
+      },
+      {
+        "executionId": "e6b087e5-237c-4d35-92a9-10ef0c8010f4",
+        "chatSessionId": "sess_5b7bef27-b52b-48ba-8a5f-5502acbfd99d",
+        "timestamp": 1796444394243
+      }
+    ],
+    "3.2 Write property test for ghost physics update (Property 2)": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443742846
+      }
+    ],
+    "3.3 Write property test for ceiling clamp (Property 6)": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443743074
+      }
+    ],
+    "3.5 Write property test for flap rejection outside Active State (Property 5)": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443743304
+      }
+    ],
+    "4.2 Write property test for gap reachability (Property 1)": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443743513
+      }
+    ],
+    "4.4 Write property test for pipe scroll speed (Property 8)": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443743668
+      }
+    ],
+    "4.5 Write property test for off-screen pipe culling (Property 7)": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443743815
+      }
+    ],
+    "5.2 Write unit tests for collision detection": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443743962
+      }
+    ],
+    "5.4 Write property test for single-point scoring (Property 3)": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443744230
+      }
+    ],
+    "7.2 Write property test for high score round-trip (Property 4)": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443744400
+      }
+    ],
+    "7.4 Write property test for HUD content (Property 9)": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443744552
+      }
+    ],
+    "7.6 Write property test for high score update on game over (Property 10)": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443744683
+      }
+    ],
+    "7.8 Write unit tests for `resetGame()`": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443744833
+      }
+    ],
+    "7.9 Write property test for high score preserved on reset (Property 11)": [
+      {
+        "executionId": "c6e0ee8b-b5a2-4fa0-84ea-2971dcce1192",
+        "chatSessionId": "sess_7f8fdf9f-b1b5-41f7-a88b-00ebfd9c6b9b",
+        "timestamp": 1796443744991
+      }
     ]
   }
 }

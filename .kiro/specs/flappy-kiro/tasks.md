@@ -13,45 +13,45 @@ Implement the complete Flappy Kiro browser game as a single `app/index.html` fil
   - Declare mutable state variables: `gameState`, `score`, `highScore`, `pipes`, `lastTime`, `ghost`, `clouds`.
   - _Requirements: 1.1, 1.7, 6.1, 6.2_
 
-- [ ] 2. Implement background, clouds, and ghost rendering
-  - [ ] 2.1 Implement `drawBackground()`
+- [x] 2. Implement background, clouds, and ghost rendering
+  - [x] 2.1 Implement `drawBackground()`
     - Fill the canvas with the light-blue background color.
     - Overlay a subtle sketchy crosshatch pattern using thin semi-transparent strokes.
     - _Requirements: 1.2_
 
-  - [ ] 2.2 Implement `drawClouds()`
+  - [x] 2.2 Implement `drawClouds()`
     - Initialise the static `clouds` array (5–7 entries) with random `{x, y, r}` values on first call.
     - Draw each cloud as overlapping white circles with a slight blur (`ctx.filter`).
     - _Requirements: 1.3_
 
-  - [ ] 2.3 Implement `drawGhost()`
+  - [x] 2.3 Implement `drawGhost()`
     - Draw `ghostImg` centered on `ghost.x, ghost.y` at `GHOST_SIZE × GHOST_SIZE`.
     - Apply a small canvas rotation derived from `ghost.vy` (tilts down when falling, levels when flapping).
     - Fall back to a filled rectangle when `ghostImg` has not loaded.
     - _Requirements: 1.5, 1.7_
 
-  - [ ]* 2.4 Write unit tests for ghost rotation direction
+  - [ ] 2.4 Write unit tests for ghost rotation direction
     - Assert that a positive `vy` (falling) produces a positive rotation angle and a negative `vy` produces zero or negative rotation.
     - _Requirements: 1.7_
 
-- [ ] 3. Implement ghost physics and input handling
-  - [ ] 3.1 Implement `updateGhost(dt)`
+- [x] 3. Implement ghost physics and input handling
+  - [x] 3.1 Implement `updateGhost(dt)`
     - Apply `GRAVITY * dt` to `ghost.vy` each frame (Active State only).
     - Update `ghost.y += ghost.vy * dt`.
     - Clamp `ghost.y` to a minimum of `GHOST_SIZE / 2` (ceiling).
     - _Requirements: 2.3, 2.4, 4.3_
 
-  - [ ]* 3.2 Write property test for ghost physics update (Property 2)
+  - [ ] 3.2 Write property test for ghost physics update (Property 2)
     - **Property 2: Ghost physics update is consistent**
     - **Validates: Requirements 2.3, 2.4**
     - Use `fast-check` to generate random positive `dt` and `vy` values; call `updateGhost(dt)`; assert velocity increased by `GRAVITY * dt` and position shifted by previous `vy * dt` (before ceiling clamp).
 
-  - [ ]* 3.3 Write property test for ceiling clamp (Property 6)
+  - [ ] 3.3 Write property test for ceiling clamp (Property 6)
     - **Property 6: Ghost is clamped to canvas ceiling**
     - **Validates: Requirements 4.3**
     - Use `fast-check` to apply arbitrary sequences of flap impulses; assert `ghost.y >= GHOST_SIZE / 2` always holds after each `updateGhost(dt)` call.
 
-  - [ ] 3.4 Implement `handleInput()` and state transitions
+  - [x] 3.4 Implement `handleInput()` and state transitions
     - Attach `handleInput` to `canvas` `click` and `window` `keydown` (Space key only).
     - `"idle"` → transition to `"active"`, set `ghost.vy = FLAP_VELOCITY`, play `jumpSound`.
     - `"active"` → set `ghost.vy = FLAP_VELOCITY`, play `jumpSound`.
@@ -59,52 +59,52 @@ Implement the complete Flappy Kiro browser game as a single `app/index.html` fil
     - Do nothing (no flap, no sound) in `"idle"` or `"gameover"` for ghost velocity.
     - _Requirements: 2.1, 2.2, 2.5, 6.1, 6.3, 7.1_
 
-  - [ ]* 3.5 Write property test for flap rejection outside Active State (Property 5)
+  - [ ] 3.5 Write property test for flap rejection outside Active State (Property 5)
     - **Property 5: Flap impulse and jump sound are rejected outside Active State**
     - **Validates: Requirements 2.5, 6.3**
     - Use `fast-check` to generate arbitrary input events in `"idle"` and `"gameover"` states; assert `ghost.vy !== FLAP_VELOCITY` and `jumpSound.play` was not called.
 
-- [ ] 4. Implement pipe system
-  - [ ] 4.1 Implement `spawnPipes()`
+- [x] 4. Implement pipe system
+  - [x] 4.1 Implement `spawnPipes()`
     - Append a new pipe pair to `pipes` when the rightmost pipe's `x` is ≤ `CANVAS_W - PIPE_INTERVAL` (or `pipes` is empty).
     - Generate `gapY` via `Math.random()` and clamp to `[PIPE_GAP_MIN_Y, PIPE_GAP_MAX_Y]`.
     - Initialise `scored: false`.
     - _Requirements: 3.1, 3.4_
 
-  - [ ]* 4.2 Write property test for gap reachability (Property 1)
+  - [ ] 4.2 Write property test for gap reachability (Property 1)
     - **Property 1: Gap is always reachable**
     - **Validates: Requirements 3.4**
     - Use `fast-check` to stub `Math.random` with arbitrary values; call `spawnPipes()`; assert every generated `gapY` satisfies `PIPE_GAP_MIN_Y ≤ gapY ≤ PIPE_GAP_MAX_Y`.
 
-  - [ ] 4.3 Implement `updatePipes(dt)` and `cullPipes()`
+  - [x] 4.3 Implement `updatePipes(dt)` and `cullPipes()`
     - `updatePipes(dt)`: subtract `PIPE_SPEED * dt` from every pipe's `x`.
     - `cullPipes()`: remove pipes where `x + PIPE_WIDTH < 0`.
     - _Requirements: 3.2, 3.5_
 
-  - [ ]* 4.4 Write property test for pipe scroll speed (Property 8)
+  - [ ] 4.4 Write property test for pipe scroll speed (Property 8)
     - **Property 8: Pipes scroll at constant speed**
     - **Validates: Requirements 3.2**
     - Use `fast-check` to generate random positive `dt` and pipe arrays; call `updatePipes(dt)`; assert every pipe's `x` decreased by exactly `PIPE_SPEED * dt`.
 
-  - [ ]* 4.5 Write property test for off-screen pipe culling (Property 7)
+  - [ ] 4.5 Write property test for off-screen pipe culling (Property 7)
     - **Property 7: Off-screen pipes are culled**
     - **Validates: Requirements 3.5**
     - Use `fast-check` to generate pipes with arbitrary `x ≤ -PIPE_WIDTH`; call `cullPipes()`; assert none remain in `pipes`.
 
-  - [ ] 4.6 Implement `drawPipes()`
+  - [x] 4.6 Implement `drawPipes()`
     - Render each pipe pair: top pipe from `y=0` to `gapY - PIPE_GAP/2`; bottom pipe from `gapY + PIPE_GAP/2` to `CANVAS_H`.
     - Use `roundRect` with a green fill and a sketchy outline stroke.
     - _Requirements: 3.3, 3.6_
 
 - [ ] 5. Implement collision detection and scoring
-  - [ ] 5.1 Implement `checkCollisions()`
+  - [x] 5.1 Implement `checkCollisions()`
     - Compute ghost AABB (inset by a small forgiveness margin).
     - Return `true` if ghost AABB overlaps any pipe's top rect or bottom rect.
     - Return `true` if ghost bottom edge (`ghost.y + GHOST_SIZE/2`) ≥ `CANVAS_H`.
     - Return `false` otherwise.
     - _Requirements: 4.1, 4.2_
 
-  - [ ]* 5.2 Write unit tests for collision detection
+  - [ ] 5.2 Write unit tests for collision detection
     - Assert `true` for ghost overlapping top pipe, bottom pipe, and floor (concrete examples).
     - Assert `false` for ghost centered in gap, at exact gap boundaries, and comfortably inside.
     - _Requirements: 4.1, 4.2_
@@ -113,7 +113,7 @@ Implement the complete Flappy Kiro browser game as a single `app/index.html` fil
     - Iterate `pipes`; when `ghost.x > pipe.x + PIPE_WIDTH / 2` and `pipe.scored === false`, set `pipe.scored = true` and increment `score`.
     - _Requirements: 5.1_
 
-  - [ ]* 5.4 Write property test for single-point scoring (Property 3)
+  - [ ] 5.4 Write property test for single-point scoring (Property 3)
     - **Property 3: Each pipe pair contributes exactly one point**
     - **Validates: Requirements 5.1**
     - Use `fast-check` to generate a passed pipe and call `checkScoring()` across many frames; assert `pipe.scored` flips exactly once and score increases by exactly 1.
@@ -128,7 +128,7 @@ Implement the complete Flappy Kiro browser game as a single `app/index.html` fil
     - `saveHighScore(n)`: writes to `localStorage`; wraps in `try/catch`.
     - _Requirements: 5.4_
 
-  - [ ]* 7.2 Write property test for high score round-trip (Property 4)
+  - [ ] 7.2 Write property test for high score round-trip (Property 4)
     - **Property 4: High score persistence round-trip**
     - **Validates: Requirements 5.4**
     - Use `fast-check` to generate arbitrary non-negative integers; call `saveHighScore(n)` then `loadHighScore()`; assert equality.
@@ -138,7 +138,7 @@ Implement the complete Flappy Kiro browser game as a single `app/index.html` fil
     - Display `Score: X | High: X` using a monospace font via the Canvas 2D API.
     - _Requirements: 1.4, 5.2, 5.5_
 
-  - [ ]* 7.4 Write property test for HUD content (Property 9)
+  - [ ] 7.4 Write property test for HUD content (Property 9)
     - **Property 9: HUD always displays current score and high score**
     - **Validates: Requirements 1.4, 5.2, 5.5**
     - Use `fast-check` to generate random non-negative integer pairs `(score, highScore)`; call `drawHUD()` with a mock `ctx`; assert rendered text contains both values.
@@ -148,7 +148,7 @@ Implement the complete Flappy Kiro browser game as a single `app/index.html` fil
     - Display the Game Over overlay and restart prompt in `render()` when `gameState === "gameover"`.
     - _Requirements: 4.4, 4.5, 4.6, 5.3_
 
-  - [ ]* 7.6 Write property test for high score update on game over (Property 10)
+  - [ ] 7.6 Write property test for high score update on game over (Property 10)
     - **Property 10: High score is updated when current score exceeds it**
     - **Validates: Requirements 5.3**
     - Use `fast-check` to generate pairs `(score, highScore)` where `score > highScore`; simulate the game-over transition; assert stored high score equals `score`.
@@ -158,11 +158,11 @@ Implement the complete Flappy Kiro browser game as a single `app/index.html` fil
     - Preserve `highScore`.
     - _Requirements: 7.1, 7.2, 7.3_
 
-  - [ ]* 7.8 Write unit tests for `resetGame()`
+  - [ ] 7.8 Write unit tests for `resetGame()`
     - Assert score is 0, pipes array is empty, ghost is at starting position, `gameState` is `"idle"`, and `highScore` is unchanged.
     - _Requirements: 7.1, 7.2_
 
-  - [ ]* 7.9 Write property test for high score preserved on reset (Property 11)
+  - [ ] 7.9 Write property test for high score preserved on reset (Property 11)
     - **Property 11: High score is preserved across game resets**
     - **Validates: Requirements 7.2**
     - Use `fast-check` to generate arbitrary high score values; call `resetGame()`; assert `highScore` is unchanged after reset.
