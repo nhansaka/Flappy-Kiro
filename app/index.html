@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Kiro</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1a1a2e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+
+<script>
+  // ─── Constants ───────────────────────────────────────────────────────────────
+  const CANVAS_W       = 480;
+  const CANVAS_H       = 640;
+  const GRAVITY        = 1800;              // px/s²
+  const FLAP_VELOCITY  = -520;              // px/s (upward)
+  const PIPE_SPEED     = 220;              // px/s
+  const PIPE_WIDTH     = 70;              // px
+  const PIPE_GAP       = 160;             // px (vertical gap between top and bottom pipe)
+  const PIPE_INTERVAL  = 230;             // px (horizontal distance between pipe pairs)
+  const PIPE_GAP_MIN_Y = 80;             // px from top — minimum gap center position
+  const PIPE_GAP_MAX_Y = CANVAS_H - 100 - 80; // px — maximum gap center position
+  const GHOST_SIZE     = 48;             // px (sprite render size, square)
+  const GHOST_X        = 100;            // px — fixed horizontal position
+
+  // ─── Canvas setup ────────────────────────────────────────────────────────────
+  const canvas = document.getElementById("gameCanvas");
+  canvas.width  = CANVAS_W;
+  canvas.height = CANVAS_H;
+  const ctx = canvas.getContext("2d");
+
+  // ─── Mutable game state ───────────────────────────────────────────────────────
+  let gameState = "idle";   // "idle" | "active" | "gameover"
+  let score     = 0;
+  let highScore = 0;        // loaded from localStorage on init
+  let pipes     = [];       // Array<PipeObject>
+  let lastTime  = null;     // DOMHighResTimeStamp for delta-time calculation
+
+  let ghost = {
+    x:  GHOST_X,
+    y:  CANVAS_H / 2,
+    vy: 0,
+  };
+
+  let clouds = [];          // Array<{ x, y, r }>
+
+  // ─── Asset variables ──────────────────────────────────────────────────────────
+  let ghostImg      = null;  // HTMLImageElement — null means "not yet loaded"
+  let jumpSound     = null;  // HTMLAudioElement
+  let gameOverSound = null;  // HTMLAudioElement
+
+  // ─── Asset loader ─────────────────────────────────────────────────────────────
+  /**
+   * loadAssets()
+   * Returns a Promise that resolves when all assets are ready (or have timed out /
+   * failed gracefully).
+   *
+   * - ghostImg    : waits for the "load" event; falls back to null on error.
+   * - jumpSound   : waits for "canplaythrough" or 3 s timeout; proceeds silently on failure.
+   * - gameOverSound: same as jumpSound.
+   */
+  function loadAssets() {
+    const AUDIO_TIMEOUT_MS = 3000;
+
+    // ── Image ────────────────────────────────────────────────────────────────
+    const imgPromise = new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        ghostImg = img;
+        resolve();
+      };
+      img.onerror = () => {
+        // Fall back: ghostImg stays null; drawGhost() will render a rectangle.
+        console.warn("Flappy Kiro: failed to load ghosty.png — using fallback rectangle.");
+        resolve();
+      };
+      img.src = "assets/ghosty.png";
+    });
+
+    // ── Audio helper ─────────────────────────────────────────────────────────
+    function loadAudio(src) {
+      return new Promise((resolve) => {
+        const audio = new Audio();
+
+        const done = (result) => {
+          clearTimeout(timer);
+          audio.removeEventListener("canplaythrough", onReady);
+          audio.removeEventListener("error", onError);
+          resolve(result);
+        };
+
+        const onReady = () => done(audio);
+        const onError = () => {
+          console.warn(`Flappy Kiro: failed to load audio "${src}" — proceeding without it.`);
+          done(null);
+        };
+
+        // 3-second fallback so a stalled network never blocks the game.
+        const timer = setTimeout(() => {
+          console.warn(`Flappy Kiro: audio "${src}" timed out after 3 s — proceeding without it.`);
+          done(null);
+        }, AUDIO_TIMEOUT_MS);
+
+        audio.addEventListener("canplaythrough", onReady, { once: true });
+        audio.addEventListener("error", onError, { once: true });
+        audio.src = src;
+        audio.load();
+      });
+    }
+
+    const jumpPromise     = loadAudio("assets/jump.wav");
+    const gameOverPromise = loadAudio("assets/game_over.wav");
+
+    return Promise.all([imgPromise, jumpPromise, gameOverPromise]).then(([, j, g]) => {
+      jumpSound     = j;
+      gameOverSound = g;
+    });
+  }
+
+  // ─── Bootstrap ───────────────────────────────────────────────────────────────
+  /**
+   * init()
+   * Called once after assets have been loaded.
+   * Sets up high score, wire up input, and starts the game loop.
+   */
+  function init() {
+    // Load persisted high score.
+    try {
+      const stored = localStorage.getItem("flappyKiroHighScore");
+      highScore = stored !== null ? parseInt(stored, 10) || 0 : 0;
+    } catch (_) {
+      highScore = 0;
+    }
+
+    // Input handlers — defined here so they can reference game state.
+    canvas.addEventListener("click", handleInput);
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        handleInput();
+      }
+    });
+
+    // Start the render/update loop.
+    requestAnimationFrame(gameLoop);
+  }
+
+  // ─── Placeholder stubs ───────────────────────────────────────────────────────
+  // These will be fully implemented in later tasks. They are declared here so
+  // the game loop can call them without errors during development.
+
+  function handleInput() {
+    // Task 3.4: full implementation.
+    // Stub: does nothing yet.
+  }
+
+  function drawBackground() {
+    // Task 2.1: full implementation.
+    ctx.fillStyle = "#70c5ce";
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+  }
+
+  function drawClouds() {
+    // Task 2.2: full implementation.
+  }
+
+  function drawGhost() {
+    // Task 2.3: full implementation.
+    if (ghostImg) {
+      ctx.drawImage(
+        ghostImg,
+        ghost.x - GHOST_SIZE / 2,
+        ghost.y - GHOST_SIZE / 2,
+        GHOST_SIZE,
+        GHOST_SIZE
+      );
+    } else {
+      // Fallback rectangle when image hasn't loaded.
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(
+        ghost.x - GHOST_SIZE / 2,
+        ghost.y - GHOST_SIZE / 2,
+        GHOST_SIZE,
+        GHOST_SIZE
+      );
+    }
+  }
+
+  function drawPipes() {
+    // Task 4.6: full implementation.
+  }
+
+  function drawHUD() {
+    // Task 7.3: full implementation.
+    const BAR_H = 40;
+    ctx.fillStyle = "rgba(0,0,0,0.6)";
+    ctx.fillRect(0, CANVAS_H - BAR_H, CANVAS_W, BAR_H);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "16px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(`Score: ${score} | High: ${highScore}`, CANVAS_W / 2, CANVAS_H - BAR_H / 2);
+  }
+
+  function updateGhost(_dt) {
+    // Task 3.1: full implementation.
+  }
+
+  function spawnPipes() {
+    // Task 4.1: full implementation.
+  }
+
+  function updatePipes(_dt) {
+    // Task 4.3: full implementation.
+  }
+
+  function cullPipes() {
+    // Task 4.3: full implementation.
+  }
+
+  function checkCollisions() {
+    // Task 5.1: full implementation.
+    return false;
+  }
+
+  function checkScoring() {
+    // Task 5.3: full implementation.
+  }
+
+  function resetGame() {
+    // Task 7.7: full implementation.
+  }
+
+  // ─── Game loop ────────────────────────────────────────────────────────────────
+  function update(ts) {
+    if (lastTime === null) {
+      lastTime = ts;
+      return;
+    }
+    let dt = (ts - lastTime) / 1000; // seconds
+    lastTime = ts;
+    dt = Math.min(dt, 0.05);        // cap at 50 ms to prevent large jumps
+
+    if (gameState === "active") {
+      updateGhost(dt);
+      spawnPipes();
+      updatePipes(dt);
+      cullPipes();
+      if (checkCollisions()) {
+        // Task 7.5 will handle the full game-over transition.
+        gameState = "gameover";
+      }
+      checkScoring();
+    }
+  }
+
+  function render() {
+    drawBackground();
+    drawClouds();
+    drawPipes();
+    drawGhost();
+    drawHUD();
+
+    // Idle-state overlay — Task 8 will add full styling.
+    if (gameState === "idle") {
+      ctx.fillStyle = "rgba(0,0,0,0.35)";
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 20px monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Click or press Space to start", CANVAS_W / 2, CANVAS_H / 2);
+    }
+
+    // Game-over overlay — Task 7.5 will add full styling.
+    if (gameState === "gameover") {
+      ctx.fillStyle = "rgba(0,0,0,0.5)";
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+      ctx.fillStyle = "#ff4444";
+      ctx.font = "bold 36px monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Game Over", CANVAS_W / 2, CANVAS_H / 2 - 20);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "18px monospace";
+      ctx.fillText("Click or press Space to restart", CANVAS_W / 2, CANVAS_H / 2 + 20);
+    }
+  }
+
+  function gameLoop(ts) {
+    update(ts);
+    render();
+    requestAnimationFrame(gameLoop);
+  }
+
+  // ─── Entry point ──────────────────────────────────────────────────────────────
+  loadAssets().then(init);
+</script>
+</body>
+</html>
